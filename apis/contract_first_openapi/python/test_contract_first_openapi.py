@@ -27,9 +27,7 @@ ORDER_SCHEMA = {"$ref": "#/components/schemas/Order"}
 PROBLEM_SCHEMA = {"$ref": "#/components/schemas/Problem"}
 
 
-def call(
-    app: App, method: str, path: str, body: Any = None, content_type: str = JSON
-) -> Response:
+def call(app: App, method: str, path: str, body: Any = None, content_type: str = JSON) -> Response:
     if body is None:
         return app.handle(Request(method, path))
     raw = body if isinstance(body, bytes) else json.dumps(body).encode()

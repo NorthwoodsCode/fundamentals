@@ -82,6 +82,7 @@ python3 -m unittest workflows.four_agent_coding.python.test_four_agent_coding -v
 
 ## Related
 
+- [Learning How to Learn: workflow exercise](../../learning/learning_how_to_learn/README.md#4-agent-ai-coding-workflow) practises boundary predictions and the limits of scripted review.
 - [Event-driven architecture](../../architecture/event_driven/) uses the same move at system scale: narrow components that know only their input and their output.
 - [Pipeline](../../patterns/pipeline/) is the shape of the handoff chain. This workflow is a pipeline with one feedback edge and a human at the end.
 - [Single responsibility](../../principles/solid/) is what each role has and the solo agent does not.

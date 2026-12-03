@@ -1,0 +1,42 @@
+Use case: infographic-diagram
+Asset type: a finished educational infographic for the fundamentals programming-learning repository, also readable as a standalone poster.
+Primary request: lay out the core concepts of Learning How to Learn, inspired by Barbara Oakley's books and course. Make a polished, highly readable portrait infographic, approximately 2:3 aspect ratio, with crisp flat editorial illustrations and thoughtful typography. This must be the actual infographic, not a photograph or mockup of a poster.
+
+Audience: adult learners, including people studying programming. The main concepts should remain broadly useful.
+Composition: strong title and short subtitle at the top; eight numbered concept panels in a balanced two-column, four-row grid; a clear learning-loop strip and small programming application line below; an unobtrusive attribution at the bottom. Use generous spacing, large readable text, harmonious restrained colors and strong contrast. Each panel contains one simple explanatory illustration, a short heading, and the exact body text below. Favor clarity over decoration. Every panel must fit fully on the canvas with comfortable margins.
+Illustration ideas: a narrow spotlight beside branching paths for focused/diffuse thinking; related puzzle blocks for chunking; a closed book with a recalled idea for retrieval; separated calendar dates for spacing; mixed problem cards for interleaving; a small timer for procrastination; a prediction compared with evidence for feedback; moon and gentle movement symbols for rest. Treat thinking modes as conceptual metaphors, never literal brain anatomy.
+
+Text (verbatim, with clear hierarchy):
+Title: "Learning How to Learn"
+Subtitle: "Core concepts inspired by Barbara Oakley"
+
+Panel 1 heading: "Focus & diffuse thinking"
+Panel 1 body: "Concentrate on a problem, then take a break. Return with room for a different approach."
+
+Panel 2 heading: "Build meaningful chunks"
+Panel 2 body: "Connect small ideas into a usable pattern. Understand how it works and when it applies."
+
+Panel 3 heading: "Practise active recall"
+Panel 3 body: "Close the material. Explain, sketch or rebuild the idea from memory. Then check your answer."
+
+Panel 4 heading: "Space your practice"
+Panel 4 body: "Revisit ideas across days. Start each review with recall. Adjust the gaps to what you remember."
+
+Panel 5 heading: "Interleave problems"
+Panel 5 body: "After learning the basics, mix problem types. Practise choosing an approach and explaining why."
+
+Panel 6 heading: "Make starting easier"
+Panel 6 body: "Choose one small task. Remove distractions. Try a focused work block, then a short break."
+
+Panel 7 heading: "Check your understanding"
+Panel 7 body: "Compare predictions with evidence. Correct mistakes. Familiarity alone can feel like mastery."
+
+Panel 8 heading: "Protect rest & recovery"
+Panel 8 body: "Leave time for sleep and restorative breaks. Include movement that works for you."
+
+Loop label: "Put it into practice"
+Loop steps, connected by arrows: "Study" → "Recall" → "Check" → "Apply" → "Revisit"
+Programming application: "For code: predict output, run it, rebuild a small part, then change a requirement."
+Attribution: "Inspired by A Mind for Numbers and Learning How to Learn. Practical adaptation for fundamentals."
+
+Constraints: Spell every word correctly and render all supplied text verbatim. Use the numbers 1 through 8 exactly once as panel numbers. Do not add other paragraphs, invented facts, claims about fixed brain capacity, guaranteed outcomes, exact universal study intervals, or endorsements. No logos, portraits, watermarks, book-cover reproductions or decorative fake text. Keep all typography legible at normal viewing size. Opaque background.

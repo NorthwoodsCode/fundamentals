@@ -111,6 +111,7 @@ The `/docs` page loads Swagger UI from a CDN at a pinned version, so it needs in
 
 ## Related
 
+- [Learning How to Learn: API exercise](../../learning/learning_how_to_learn/README.md#contract-first-apis) traces an optional field from its contract through storage and retrieval.
 - [4-agent AI coding workflow](../../workflows/four_agent_coding/) rests on the same idea: a written contract and acceptance criteria agreed before the build, with gates that hold the implementation to them.
 - [Event-driven architecture](../../architecture/event_driven/) carries the same lesson for events: a published schema is a public API and is versioned like one.
 - [Error handling and problem details](../error_responses/) will go deeper on RFC 9457 and on designing errors across an API.

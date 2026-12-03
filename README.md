@@ -15,6 +15,12 @@ Nothing to install to run or test it: Python 3.12 and `make`. Only `make lint` n
 
 The worked example, with a runnable simulation and tests, is in [workflows/four_agent_coding/](workflows/four_agent_coding/). It is the most important concept in this repo, because it is how the rest of them should be built.
 
+## Learning How to Learn
+
+[Learning How to Learn](learning/learning_how_to_learn/) applies Barbara Oakley's books and video lessons to the examples here: predict, study, recall, check and return later. Start with a short event-driven study session, then use the adjustable review schedule, recall page and exercises for all three finished concepts. The guide links books, YouTube talks and the full course, distinguishes research from repo-specific practice suggestions, and explains how to use an AI assistant for hints and feedback.
+
+`learning/` holds prose guides and exercises outside the generated runnable-concept catalog.
+
 ## Catalog
 
 <!-- catalog:start -->
@@ -48,7 +54,7 @@ patterns/strategy/
 
 A concept may add sibling modules beside `after.py`, or an artifact at its root when the artifact is the lesson, as `apis/contract_first_openapi/` does with `openapi.json`, `app.py`, `schema.py`, `serve.py` and `docs.py`. `before.py` always stands alone, and the concept README names every extra file.
 
-Directory names are `snake_case` because every directory is a Python package. That is what lets `make test` discover everything from the root and lets you run any example with `python3 -m`.
+Concept and code directory names are `snake_case` because those directories are Python packages. That is what lets `make test` discover their tests from the root and lets you run any example with `python3 -m`. The prose guides under `learning/` have no `__init__.py` files.
 
 Other languages go beside `python/` (`typescript/`, `csharp/`) only where the language difference is the lesson. Python comes first everywhere.
 
@@ -72,7 +78,7 @@ A concept is done when its README has real content under every heading, both ver
 
 ## Scope
 
-In: the 4-agent AI coding workflow and other engineering workflows, API design with contract-first OpenAPI as its centerpiece, principles (SOLID and friends), paradigms (OOP, functional, procedural), design patterns, architecture styles (event-driven, layered, hexagonal, CQRS), and concurrency basics.
+In: the 4-agent AI coding workflow and other engineering workflows, API design with contract-first OpenAPI as its centerpiece, principles (SOLID and friends), paradigms (OOP, functional, procedural), design patterns, architecture styles (event-driven, layered, hexagonal, CQRS), and concurrency basics. Plus one prose area, `learning/`, on how to study all of it.
 
 Out, for now: data structure and algorithm drills. There are better places for those, and they would drown everything else.
 

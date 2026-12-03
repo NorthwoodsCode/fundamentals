@@ -9,6 +9,7 @@
 - Every category, concept and `python/` directory has an `__init__.py`. Names are `snake_case` and valid Python identifiers, never kebab-case, so that `python3 -m unittest discover` works from the root and `python3 -m <category>.<concept>.python.after` runs any example.
 - Other languages sit beside `python/` (`typescript/`, `csharp/`) and only where the language difference is the lesson. Python first, always.
 - `_template/` is the blank concept. `tools/new_concept.py` copies it. It has no `__init__.py` of its own, so test discovery skips it.
+- `learning/` holds prose guides, one per directory (`learning/<topic>/README.md`), not concepts. Never add an `__init__.py` to it or its subdirectories: without one the catalog and test discovery skip it; with one `tools/catalog.py` would list the guides as a category. The concept contract, its mandatory sections and the status comment do not apply there. What does apply: be specific, use shop-domain examples, link concepts by the path they will have, paraphrase sources and name them, and never paste copyrighted text.
 
 ## The concept contract
 

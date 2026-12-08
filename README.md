@@ -17,7 +17,7 @@ The worked example, with a runnable simulation and tests, is in [workflows/four_
 
 ## Learning How to Learn
 
-[Learning How to Learn](learning/learning_how_to_learn/) applies Barbara Oakley's books and video lessons to the examples here: predict, study, recall, check and return later. Start with a short event-driven study session, then use the adjustable review schedule, recall page and exercises for all three finished concepts. The guide links books, YouTube talks and the full course, distinguishes research from repo-specific practice suggestions, and explains how to use an AI assistant for hints and feedback.
+[Learning How to Learn](learning/learning_how_to_learn/) applies Barbara Oakley's books and video lessons to the examples here: predict, study, recall, check and return later. Start with a short event-driven study session, then use the adjustable review schedule, recall page and exercises for each finished concept. The guide links books, YouTube talks and the full course, distinguishes research from repo-specific practice suggestions, and explains how to use an AI assistant for hints and feedback.
 
 `learning/` holds prose guides and exercises outside the generated runnable-concept catalog.
 
@@ -28,6 +28,7 @@ The worked example, with a runnable simulation and tests, is in [workflows/four_
 |---|---|---|---|
 | workflows | [4-agent AI coding workflow](workflows/four_agent_coding/) | 4-agent AI coding workflow, sometimes called a multi-agent coding team, agentic development workflow, or AI coding squad. Four narrow roles, explicit handoffs, and a human who approves against evidence instead of a verdict. | done |
 | apis | [Contract-first APIs with OpenAPI](apis/contract_first_openapi/) | Write the OpenAPI document first and make it the only source of truth: the server routes, validates, documents and mocks itself from it, consumers build against its examples, and CI holds both sides to it. | done |
+| paradigms | [Object-oriented programming](paradigms/oop/) | Put the rules about an order next to the data they protect, so nobody can make an order invalid, and hand the work that needs other parts of the shop to named collaborators. | done |
 | architecture | [Event-driven architecture](architecture/event_driven/) | Components publish facts about what happened; whoever cares subscribes. The code that did the work never has to know who is listening. | done |
 <!-- catalog:end -->
 

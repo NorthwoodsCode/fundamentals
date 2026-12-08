@@ -170,6 +170,14 @@ Send a request with a note through `build_app` and `Request` in a test, then ret
 
 Check an order with a note, one without it, a non-string note, and an undeclared field. Confirm the expected validation errors and, for the round-trip requirement, the exact note returned by both creation and retrieval. Mock examples need an explicit update if they should demonstrate the field.
 
+### Object-oriented programming
+
+In [the OOP example](../../paradigms/oop/), `Order` enforces its own status rules and `Checkout` holds the collaborators. Add a refund: a paid order that has not shipped can be refunded, which returns its stock and records the refunded receipt.
+
+- Predict, before reading the code, which part changes: a new `Order` method, a new `Checkout` method, or both. Write down which rule each one checks and which collaborator each one needs.
+- Rebuild `Order.mark_paid` and `Order.mark_shipped` from memory, then compare with the file. Note any rule you forgot.
+- Change the requirement: a shipped order can also be refunded, but only inside the warehouse's return window. Decide what the order can decide alone and what needs a collaborator, and explain why `Order` should not import a calendar.
+
 For each exercise, use the concept README's **Run it** commands and run `make test` from the repo root.
 
 ## Using an AI assistant while learning
@@ -207,7 +215,6 @@ Further reading: Oakley's [book directory](https://barbaraoakley.com/books/) inc
 
 As concepts are added, include one prediction prompt, one small reconstruction task and one changed-requirement exercise, with a link back here. Useful next additions follow the repo roadmap:
 
-- **OOP fundamentals:** explain which order rules belong with data and which need collaborators; compare the proposed design with plain functions and data.
 - **Strategy:** choose among alternative shop pricing rules, then explain when a conditional is simpler. Tie the exercise to the actual implementation when it lands.
 - **A mixed design exercise:** accept an order through a declared API contract, then notify independent subscribers. Explain which failures reject the request and which are handled afterwards.
 
@@ -218,3 +225,4 @@ Keep this area as prose and exercises under `learning/`, without `__init__.py` f
 - [4-agent AI coding workflow](../../workflows/four_agent_coding/): feedback and independent verification.
 - [Event-driven architecture](../../architecture/event_driven/): the first worked study session.
 - [Contract-first APIs](../../apis/contract_first_openapi/): practising a concept that spans several files.
+- [Object-oriented programming](../../paradigms/oop/): deciding which rules belong with the data.

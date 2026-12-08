@@ -130,11 +130,12 @@ class InterfaceSegregationTests(unittest.TestCase):
         placer(mail=just_mail).place(order())
         self.assertEqual(just_mail.sent, 1)
 
-    def test_a_phone_is_never_asked_to_send_email(self) -> None:
-        phone = after.Phone()
-        phone.send_sms("+15550100", "your order shipped")
-        self.assertEqual(phone.texts, [("+15550100", "your order shipped")])
-        self.assertFalse(hasattr(phone, "send_email"))
+    def test_python_does_not_stop_a_phone_being_handed_in_as_mail(self) -> None:
+        """A type checker refuses this. Python does not, and the money moves before the crash."""
+        card = after.CardProvider("k")
+        with self.assertRaises(AttributeError):
+            placer(payments=card, mail=after.Phone()).place(order())
+        self.assertEqual(card.charges, [("ada@example.com", 2500)])
 
 
 class DependencyInversionTests(unittest.TestCase):

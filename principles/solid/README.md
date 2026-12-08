@@ -26,7 +26,7 @@
 - **S, single responsibility.** `OrderPlacer` runs the steps of placing an order and owns none of them. `Pricing` changes when pricing changes, `AuditLog` when the audit format changes, `Mailbox` when email does. One reason to change each.
 - **O, open/closed.** `Pricing` holds a table of `DiscountRule` objects. Marketing's next promo is a new class and a new table entry; `Pricing.total_cents` and `OrderPlacer` are not edited. The demo adds `MUGS2` inside `main()`.
 - **L, Liskov substitution.** `Inventory` states its contract in its docstring: reserve raises if it cannot, release after a reserve always succeeds. `DropShipInventory` keeps it by making both no-ops. `LiskovTests.check_contract` runs the same assertions against both, and the declined card on drop-ship stock now reports "card declined".
-- **I, interface segregation.** `EmailSender` and `SmsSender` are separate one-method protocols. `Mailbox` implements the first, `Phone` the second, and `OrderPlacer` asks only for an `EmailSender`. A phone is never asked to send email.
+- **I, interface segregation.** `EmailSender` and `SmsSender` are separate one-method protocols. `Mailbox` implements the first, `Phone` the second, and `OrderPlacer` asks only for an `EmailSender`. A type checker refuses a `Phone` there. Python at runtime does not, and `InterfaceSegregationTests` shows the crash that follows.
 - **D, dependency inversion.** `OrderPlacer` takes a `PaymentGateway` protocol, not a `CardProvider`. The real client is built once in `main()`, the composition root, with the key from config. Tests hand in a three-line class.
 
 ```
@@ -60,7 +60,7 @@ OrderService                                OrderPlacer(pricing, inventory, paym
 
 - **Five small classes for one big one.** `before.py` is one screen. `after.py` is twice as long, and reading `place` means following four names to four classes. Keep the collaborators next to the thing that uses them.
 - **The composition root is a real file.** `main()` builds eight objects and wires them. In a real shop that is a module someone has to own, and it is where the live key, the real provider and the real mail server live.
-- **A contract in a docstring is a contract in a docstring.** Python will not stop `DropShipInventory.release` from raising. `LiskovTests.check_contract` does. Substitutability is a promise you have to test.
+- **A contract in a docstring is a contract in a docstring.** Python will not stop `DropShipInventory.release` from raising. `LiskovTests.check_contract` does. Substitutability is a promise you have to test. The same goes for the one-method protocols: nothing at runtime stops a `Phone` being handed in as `mail`, and the call fails after the charge. A type checker catches it, and so does a test.
 - **The principles are heuristics, not laws.** The test of a boundary is a reason to change you have actually seen. A boundary drawn for a reason that never arrives is indirection with no payoff.
 - **Abstractions have a cost at every call site.** A protocol means a reader cannot jump to the implementation. Name protocols by the capability and keep them to one or two methods, so the cost is small.
 

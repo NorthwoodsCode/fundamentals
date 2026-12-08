@@ -9,7 +9,7 @@ from typing import Protocol
 
 
 class OrderError(Exception):
-    """An order was asked to do something its state does not allow."""
+    """An order, or one of its lines, was asked for something its rules do not allow."""
 
 
 class Status(StrEnum):
@@ -71,10 +71,14 @@ class Order:
         self._require(Status.PENDING, "add a line to")
         self._lines.append(line)
 
-    def mark_paid(self, receipt_id: str) -> None:
+    def ensure_payable(self) -> None:
+        """The check `mark_paid` makes, offered up front so a caller can ask before money moves."""
         self._require(Status.PENDING, "pay")
         if not self._lines:
             raise OrderError(f"order {self.order_id} has nothing to pay for")
+
+    def mark_paid(self, receipt_id: str) -> None:
+        self.ensure_payable()
         self._receipt_id = receipt_id
         self._status = Status.PAID
 
@@ -138,13 +142,14 @@ class CardPayments:
 
 
 class Checkout:
-    """Knows the shop. Reserves stock, takes the money, then tells the order what happened."""
+    """Knows the shop. Asks the order, reserves stock, takes the money, then tells the order."""
 
     def __init__(self, inventory: Inventory, payments: Payments) -> None:
         self.inventory = inventory
         self.payments = payments
 
     def pay(self, order: Order) -> str:
+        order.ensure_payable()  # the order's rule, checked before anything moves
         self.inventory.reserve(order.lines)
         try:
             receipt_id = self.payments.charge(order.customer_email, order.total_cents)
@@ -169,7 +174,7 @@ def main() -> None:
     except OrderError as exc:
         print(f"  refused: {exc}")
 
-    print("\nCheckout takes the payment: stock first, then the card, then the order is told.")
+    print("\nCheckout takes the payment: ask the order, then stock, then the card, then tell it.")
     receipt = checkout.pay(order)
     print(f"  receipt={receipt} status={order.status} stock={inventory.stock}")
     order.mark_shipped()

@@ -22,10 +22,12 @@ An order has rules. You cannot ship one that has not been paid for, you cannot a
 
 [python/after.py](python/after.py) draws one line: what belongs to the order, and what needs the rest of the shop.
 
-1. `Order` keeps its lines and status private. Every way to change it is a method, and every method checks the rule first: `add_line` needs pending, `mark_paid` needs pending and at least one line, `mark_shipped` needs paid, and `cancel` refuses once shipped. There is no setter for `status`, `lines` returns a copy, and `total_cents` has one definition. `OrderLine` is a frozen dataclass that rejects a zero quantity in `__post_init__`, so a bad line never exists.
-2. `Checkout` holds the collaborators the order's rules do not need: an `Inventory` to reserve stock and a `Payments` protocol to charge the card. It sequences them, undoes the reservation if the charge fails, and then tells the order what happened through `mark_paid`. The order never sees a card or a warehouse.
+1. `Order` keeps its lines and status private. Every way to change it is a method, and every method checks the rule first: `add_line` needs pending, `mark_paid` needs pending and at least one line, `mark_shipped` needs paid, and `cancel` refuses once shipped. `ensure_payable` is the `mark_paid` check on its own, so a caller can ask before anything moves. There is no setter for `status`, `lines` returns a copy, and `total_cents` has one definition. `OrderLine` is a frozen dataclass that rejects a zero quantity in `__post_init__`, so a bad line never exists.
+2. `Checkout` holds the collaborators the order's rules do not need: an `Inventory` to reserve stock and a `Payments` protocol to charge the card. It asks `ensure_payable` first, so an order that cannot be paid is never charged, then reserves, charges, undoes the reservation if the charge fails, and tells the order what happened through `mark_paid`. The order never sees a card or a warehouse.
 
 The split is the lesson. A rule that needs only the order's own data is a method on the order. Work that needs another part of the shop goes to a collaborator that is passed in, so it can be swapped: `CheckoutTests.test_any_payments_collaborator_will_do` pays with a three-line class.
+
+[infographic-prompt.txt](infographic-prompt.txt) is a prompt for an image model that draws this split as a poster, in the same shop domain, so the picture and the code agree.
 
 ```
 before                                     after
@@ -35,7 +37,7 @@ dict <- pay          checks "pending"      Order.add_line      needs pending
      <- add_line     checks nothing        Order.mark_shipped  needs paid
      <- cancel       checks nothing        Order.cancel        refuses shipped
      <- anyone       writes any key        Order.total_cents   one definition
-                                           Checkout.pay        Inventory, Payments, then mark_paid
+                                           Checkout.pay        ensure_payable, Inventory, Payments, mark_paid
 ```
 
 ## When to use it
@@ -54,9 +56,9 @@ dict <- pay          checks "pending"      Order.add_line      needs pending
 
 ## Tradeoffs
 
-- **Invariants for indirection.** In `before.py` you read one dict literal and know its shape. In `after.py` you read seven methods to learn the same thing, and `order["status"] = "paid"` becomes `order.mark_paid(receipt)`. The methods are the point, and they are also more to read.
+- **Invariants for indirection.** In `before.py` you read one dict literal and know its shape. In `after.py` you read the methods to learn the same thing, and `order["status"] = "paid"` becomes `order.mark_paid(receipt)`. The methods are the point, and they are also more to read.
 - **Encapsulation is a convention in Python.** `_lines` is private by agreement. Anyone can write `order._lines.append(...)`, and the leading underscore only tells them they should not. The property that returns a tuple closes the door for the honest.
-- **The order cannot sequence its collaborators.** `Checkout.pay` reserves, charges, and undoes the reservation when the card declines. That orchestration and its failure handling live outside the object, and they are the hardest part to get right.
+- **The order cannot sequence its collaborators.** `Checkout.pay` reserves, charges, and undoes the reservation when the card declines. That orchestration and its failure handling live outside the object, and they are the hardest part to get right. One part is order: `pay` asks `ensure_payable` before the card, because the order's own guard in `mark_paid` would fire only after the money moved.
 - **State machines grow.** Four statuses and five rules fit in one class. Twelve statuses with refunds, partial shipments and holds do not, and the next step is a table of allowed transitions.
 - **Objects that mutate are harder to share.** A frozen `OrderLine` can be handed to anyone. A mutable `Order` handed to two threads needs a lock, which is its own concept.
 

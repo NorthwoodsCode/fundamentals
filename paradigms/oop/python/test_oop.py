@@ -138,6 +138,25 @@ class CheckoutTests(unittest.TestCase):
             after.Checkout(after.Inventory({"mug": 5}), payments).pay(order)
         self.assertEqual(payments.charges, [])
 
+    def test_paying_twice_charges_once(self) -> None:
+        inventory = after.Inventory({"mug": 5})
+        payments = after.CardPayments()
+        checkout = after.Checkout(inventory, payments)
+        order = pending_order()
+        checkout.pay(order)
+        with self.assertRaises(after.OrderError):
+            checkout.pay(order)
+        self.assertEqual((len(payments.charges), inventory.stock["mug"]), (1, 3))
+
+    def test_a_cancelled_order_is_refused_before_anything_moves(self) -> None:
+        inventory = after.Inventory({"mug": 5})
+        payments = after.CardPayments()
+        order = pending_order()
+        order.cancel()
+        with self.assertRaises(after.OrderError):
+            after.Checkout(inventory, payments).pay(order)
+        self.assertEqual((payments.charges, inventory.stock["mug"]), ([], 5))
+
     def test_any_payments_collaborator_will_do(self) -> None:
         class FreeForTesting:
             def charge(self, customer_email: str, amount_cents: int) -> str:

@@ -82,6 +82,7 @@ python3 -m unittest workflows.four_agent_coding.python.test_four_agent_coding -v
 
 ## Related
 
+- [quadflow](https://github.com/NorthwoodsCode/quadflow) runs these four roles as live Claude Code sessions. The orchestrator keeps the stage order, file ownership, verification and the human approval gate in code rather than in prompts, and its [recorded run](https://github.com/NorthwoodsCode/quadflow/tree/main/docs/runs/live-demo-01) shows all four roles passing on a demo ticket.
 - [Learning How to Learn: workflow exercise](../../learning/learning_how_to_learn/README.md#4-agent-ai-coding-workflow) practises boundary predictions and the limits of scripted review.
 - [Event-driven architecture](../../architecture/event_driven/) uses the same move at system scale: narrow components that know only their input and their output.
 - Pipeline (planned, `patterns/pipeline/`) is the shape of the handoff chain. This workflow is a pipeline with one feedback edge and a human at the end.

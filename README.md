@@ -15,7 +15,7 @@ Nothing to install to run or test it: Python 3.12 and `make`. Only `make lint` n
 
 **4-agent AI coding workflow, sometimes called a multi-agent coding team, agentic development workflow, or AI coding squad.** Four narrow roles work one change. A read-only **Code Scout** investigates the repository and reports relevant files, dependencies and risks. A **Builder** implements the agreed change from that report. An independent **QA agent** runs the acceptance criteria and probes edge cases. A **Reviewer** inspects the diff for bugs, security problems, maintainability and missed requirements. Findings go back to the Builder until both gates pass. A human writes the requirements and acceptance criteria up front and approves the merge at the end.
 
-The worked example, with a runnable simulation and tests, is in [workflows/four_agent_coding/](workflows/four_agent_coding/). It is the most important concept in this repo, because it is how the rest of them should be built.
+The worked example, with a runnable simulation and tests, is in [workflows/four_agent_coding/](workflows/four_agent_coding/). It is the most important concept in this repo, because it is how the rest of them should be built. The same four roles run live, as Claude Code sessions with the gates kept in code, in [quadflow](https://github.com/NorthwoodsCode/quadflow).
 
 ## Learning How to Learn
 

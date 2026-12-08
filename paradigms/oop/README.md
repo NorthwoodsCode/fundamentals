@@ -76,4 +76,4 @@ python3 -m unittest paradigms.oop.python.test_oop -v
 - [Event-driven architecture](../../architecture/event_driven/) is what `Checkout` grows into once the things that happen after payment stop being its business.
 - [Contract-first APIs](../../apis/contract_first_openapi/) is the same idea at the network edge: the schema makes an invalid order impossible to send, the class makes it impossible to build.
 - SOLID (planned, `principles/solid/`) takes a `Checkout` that grew too many jobs apart along the same seam: one reason to change per class, collaborators behind abstractions.
-- Strategy (planned, `patterns/strategy/`) is a collaborator for one decision, the pricing rule, chosen at runtime.
+- [Strategy](../../patterns/strategy/) is a collaborator for one decision, the pricing rule, chosen at runtime.

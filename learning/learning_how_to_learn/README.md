@@ -178,6 +178,14 @@ In [the OOP example](../../paradigms/oop/), `Order` enforces its own status rule
 - Rebuild `Order.mark_paid` and `Order.mark_shipped` from memory, then compare with the file. Note any rule you forgot.
 - Change the requirement: a shipped order can also be refunded, but only inside the warehouse's return window. Decide what the order can decide alone and what needs a collaborator, and explain why `Order` should not import a calendar.
 
+### Strategy
+
+In [the Strategy example](../../patterns/strategy/), every pricing rule answers `discount_cents(lines)` and `Checkout` is handed one. Add free shipping on orders of $50 or more.
+
+- Predict whether free shipping fits the `discount_cents(lines)` signature or needs a shipping cost the lines do not carry. Decide where that cost would come from before you look at `Checkout`.
+- Rebuild `BulkOnSku` from memory, including what it does when the SKU is absent and why it reads the price from the line. Compare with the file.
+- Change the requirement: a rule applies on weekends only. Decide whether the date is an argument to the rule, a parameter of its construction, or a selection concern in `rule_for`. Then write down the version with two rules and a plain `if`, and say which you would ship.
+
 For each exercise, use the concept README's **Run it** commands and run `make test` from the repo root.
 
 ## Using an AI assistant while learning
@@ -215,7 +223,6 @@ Further reading: Oakley's [book directory](https://barbaraoakley.com/books/) inc
 
 As concepts are added, include one prediction prompt, one small reconstruction task and one changed-requirement exercise, with a link back here. Useful next additions follow the repo roadmap:
 
-- **Strategy:** choose among alternative shop pricing rules, then explain when a conditional is simpler. Tie the exercise to the actual implementation when it lands.
 - **A mixed design exercise:** accept an order through a declared API contract, then notify independent subscribers. Explain which failures reject the request and which are handled afterwards.
 
 Keep this area as prose and exercises under `learning/`, without `__init__.py` files, so it stays outside the generated runnable-concept catalog. Prefer links and original explanations over copied book pages or video transcripts.
@@ -226,3 +233,4 @@ Keep this area as prose and exercises under `learning/`, without `__init__.py` f
 - [Event-driven architecture](../../architecture/event_driven/): the first worked study session.
 - [Contract-first APIs](../../apis/contract_first_openapi/): practising a concept that spans several files.
 - [Object-oriented programming](../../paradigms/oop/): deciding which rules belong with the data.
+- [Strategy](../../patterns/strategy/): one decision, several interchangeable answers.

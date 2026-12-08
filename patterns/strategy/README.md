@@ -74,5 +74,5 @@ python3 -m unittest patterns.strategy.python.test_strategy -v
 - [Learning How to Learn: Strategy exercise](../../learning/learning_how_to_learn/README.md#strategy) adds a free-shipping rule and a weekend-only rule, and asks when a plain `if` would have done.
 - [Object-oriented programming](../../paradigms/oop/) is where holding a collaborator comes from. Its `Checkout` holds an inventory and a payments provider and pays the order; `Pricer` here holds one rule and only prices the lines. A strategy is a collaborator for exactly one decision.
 - [Event-driven architecture](../../architecture/event_driven/) is the other way to stop a class from knowing who it calls: there, many reactions to one fact; here, one answer from a chosen rule.
-- SOLID (planned, `principles/solid/`) names what this buys: `Pricer` is open to new rules and closed to edits, and it depends on the `PricingRule` abstraction rather than on any rule.
+- [SOLID](../../principles/solid/) names what this buys: `Pricer` is open to new rules and closed to edits, and it depends on the `PricingRule` abstraction rather than on any rule.
 - Pipeline (planned, `patterns/pipeline/`) is the shape to reach for when every rule runs and the order matters.

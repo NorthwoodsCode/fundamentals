@@ -85,5 +85,5 @@ python3 -m unittest workflows.four_agent_coding.python.test_four_agent_coding -v
 - [Learning How to Learn: workflow exercise](../../learning/learning_how_to_learn/README.md#4-agent-ai-coding-workflow) practises boundary predictions and the limits of scripted review.
 - [Event-driven architecture](../../architecture/event_driven/) uses the same move at system scale: narrow components that know only their input and their output.
 - Pipeline (planned, `patterns/pipeline/`) is the shape of the handoff chain. This workflow is a pipeline with one feedback edge and a human at the end.
-- Single responsibility (planned, `principles/solid/`) is what each role has and the solo agent does not.
+- [Single responsibility](../../principles/solid/) is what each role has and the solo agent does not.
 - Seen in the wild: [OpenCode Ensemble](https://github.com/hueyexe/opencode-ensemble) ships an example team with this exact shape. A read-only `scout` maps the code, a `build` agent implements behind a plan-approval gate, a `qa` agent writes regression tests, and a read-only `reviewer` inspects the merged diff, with a lead agent coordinating. Other setups swap the Reviewer for a Planner or Architect, or add a fifth agent.

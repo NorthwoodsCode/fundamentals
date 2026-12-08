@@ -29,6 +29,7 @@ The worked example, with a runnable simulation and tests, is in [workflows/four_
 | workflows | [4-agent AI coding workflow](workflows/four_agent_coding/) | 4-agent AI coding workflow, sometimes called a multi-agent coding team, agentic development workflow, or AI coding squad. Four narrow roles, explicit handoffs, and a human who approves against evidence instead of a verdict. | done |
 | apis | [Contract-first APIs with OpenAPI](apis/contract_first_openapi/) | Write the OpenAPI document first and make it the only source of truth: the server routes, validates, documents and mocks itself from it, consumers build against its examples, and CI holds both sides to it. | done |
 | paradigms | [Object-oriented programming](paradigms/oop/) | Put the rules about an order next to the data they protect, so nobody can make an order invalid, and hand the work that needs other parts of the shop to named collaborators. | done |
+| patterns | [Strategy](patterns/strategy/) | Put each pricing rule behind the same one-method interface and hand the pricer whichever one applies. Adding a rule is a new class, not another branch in a function everyone depends on. | done |
 | architecture | [Event-driven architecture](architecture/event_driven/) | Components publish facts about what happened; whoever cares subscribes. The code that did the work never has to know who is listening. | done |
 <!-- catalog:end -->
 
@@ -61,7 +62,7 @@ Other languages go beside `python/` (`typescript/`, `csharp/`) only where the la
 
 ## The shared domain
 
-A small online shop. Customers place **Orders** made of **OrderLines** (a SKU, a quantity, a unit price). **Inventory** reserves stock, **Payments** charge the customer, **Notifications** send email, the **Warehouse** picks and ships, **Analytics** counts revenue. A **Customer** is identified by email. An **Order** has a server-assigned id and a status: pending, paid, shipped or cancelled. **Loyalty** awards points and an **Audit log** records every event. Money is integer cents everywhere.
+A small online shop. Customers place **Orders** made of **OrderLines** (a SKU, a quantity, a unit price). **Inventory** reserves stock, **Payments** charge the customer, **Notifications** send email, the **Warehouse** picks and ships, **Analytics** counts revenue. A **Customer** is identified by email. An **Order** has a server-assigned id and a status: pending, paid, shipped or cancelled. **Loyalty** awards points and an **Audit log** records every event. **Pricing rules** take money off an order's subtotal before payment: a percentage off, a bulk deal on one SKU, a loyalty tier; a **promo code** selects one. Money is integer cents everywhere.
 
 Each concept re-declares only the slice it needs, so every folder stands on its own and nothing imports across concepts.
 

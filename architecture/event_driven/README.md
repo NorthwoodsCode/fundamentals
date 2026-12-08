@@ -77,7 +77,7 @@ python3 -m unittest architecture.event_driven.python.test_event_driven -v
 ## Related
 
 - [Learning How to Learn: event-driven exercise](../../learning/learning_how_to_learn/README.md#event-driven-architecture) adds recall practice and an order-cancellation challenge.
-- [Observer](../../patterns/observer/) is the same idea at object scale: one subject, its observers, no bus. Event-driven architecture is Observer with the subject replaced by infrastructure.
-- [Pub/sub](../pub_sub/) is the transport this grows into. The bus becomes a broker and the handlers become processes.
-- [CQRS](../cqrs/) uses events like `OrderPlaced` to keep a separate read model up to date.
-- [Dependency inversion](../../principles/solid/) is what the bus does for `OrderService`: it depends on an abstraction instead of on the concrete reactions.
+- Observer (planned, `patterns/observer/`) is the same idea at object scale: one subject, its observers, no bus. Event-driven architecture is Observer with the subject replaced by infrastructure.
+- Pub/sub (planned, `architecture/pub_sub/`) is the transport this grows into. The bus becomes a broker and the handlers become processes.
+- CQRS (planned, `architecture/cqrs/`) uses events like `OrderPlaced` to keep a separate read model up to date.
+- Dependency inversion (planned, `principles/solid/`) is what the bus does for `OrderService`: it depends on an abstraction instead of on the concrete reactions.

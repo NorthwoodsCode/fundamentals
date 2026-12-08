@@ -37,4 +37,4 @@ python3 -m unittest {{MODULE}}.test_{{CONCEPT}} -v
 
 ## Related
 
-- [Another concept](../../category/concept/) and how it relates, even if that folder does not exist yet.
+- `[A finished concept](../../category/concept/)` and how it relates. A planned concept is plain text, never a link: Observer (planned, `patterns/observer/`).

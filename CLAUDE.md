@@ -9,7 +9,7 @@
 - Every category, concept and `python/` directory has an `__init__.py`. Names are `snake_case` and valid Python identifiers, never kebab-case, so that `python3 -m unittest discover` works from the root and `python3 -m <category>.<concept>.python.after` runs any example.
 - Other languages sit beside `python/` (`typescript/`, `csharp/`) and only where the language difference is the lesson. Python first, always.
 - `_template/` is the blank concept. `tools/new_concept.py` copies it. It has no `__init__.py` of its own, so test discovery skips it.
-- `learning/` holds prose guides, one per directory (`learning/<topic>/README.md`), not concepts. Never add an `__init__.py` to it or its subdirectories: without one the catalog and test discovery skip it; with one `tools/catalog.py` would list the guides as a category. The concept contract, its mandatory sections and the status comment do not apply there. What does apply: be specific, use shop-domain examples, link concepts by the path they will have, paraphrase sources and name them, and never paste copyrighted text.
+- `learning/` holds prose guides, one per directory (`learning/<topic>/README.md`), not concepts. Never add an `__init__.py` to it or its subdirectories: without one the catalog and test discovery skip it; with one `tools/catalog.py` would list the guides as a category. The concept contract, its mandatory sections and the status comment do not apply there. What does apply: be specific, use shop-domain examples, link only concepts that exist and mark planned ones in plain text, paraphrase sources and name them, and never paste copyrighted text.
 
 ## The concept contract
 
@@ -40,7 +40,7 @@ Scaffold with `make new NAME=<category>/<concept>`. A concept is done when all o
 
 - "When not to use it" and "Tradeoffs" are mandatory and must be specific to the concept. If they could be pasted into another concept's README unchanged, rewrite them.
 - Name things in the shop domain, not in the abstract.
-- Link related concepts even if they do not exist yet, using the path they will have.
+- Link related concepts that exist. Name a planned concept in plain text with a `(planned, path/)` marker, and turn it into a link when it lands. Nothing in the repo links to a path that is not there.
 - Prefer a short ASCII flow in a code block over UML. Add a diagram only if the code does not already show the shape.
 
 ## The 4-agent workflow, applied to this repo

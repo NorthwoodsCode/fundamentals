@@ -194,6 +194,14 @@ In [the SOLID example](../../principles/solid/), `OrderPlacer` runs the steps an
 - Rebuild `OrderPlacer.place` from memory, including what it does when the charge fails and why that is safe for `DropShipInventory`. Compare with the file.
 - Change the requirement: refunds. A paid order can be refunded within thirty days, which returns the money and releases the stock. Decide which class owns each step, and name the letter that would be broken if `OrderPlacer` did it all.
 
+### Race conditions and locks
+
+In [the concurrency example](../../concurrency/race_conditions/), one lock guards the whole inventory. Replace it with one lock per SKU, so a rush on mugs does not block a rush on beans.
+
+- Predict what `reserve_many` must do with two locks before you write it, and what happens when one order reserves mug then beans while another reserves beans then mug. Decide on a rule that prevents it.
+- Rebuild `Inventory.reserve` from memory, including where the `with` block starts and why the pause is inside it. Compare with the file, then run the probe test against your version.
+- Change the requirement: the stock lives in a database shared by two web servers. Explain in two sentences why the lock stops working, and write the one SQL statement, or the one database operation, that replaces it.
+
 For each exercise, use the concept README's **Run it** commands and run `make test` from the repo root.
 
 ## Using an AI assistant while learning
@@ -243,3 +251,4 @@ Keep this area as prose and exercises under `learning/`, without `__init__.py` f
 - [Object-oriented programming](../../paradigms/oop/): deciding which rules belong with the data.
 - [Strategy](../../patterns/strategy/): one decision, several interchangeable answers.
 - [SOLID](../../principles/solid/): five questions about where a class boundary goes.
+- [Race conditions and locks](../../concurrency/race_conditions/): making a check and an act one step.

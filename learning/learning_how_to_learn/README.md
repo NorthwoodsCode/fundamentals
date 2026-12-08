@@ -186,6 +186,14 @@ In [the Strategy example](../../patterns/strategy/), every pricing rule answers 
 - Rebuild `BulkOnSku` from memory, including what it does when the SKU is absent and why it reads the price from the line. Compare with the file.
 - Change the requirement: a rule applies on weekends only. Decide whether the date is an argument to the rule, a parameter of its construction, or a selection concern in `rule_for`. Then write down the version with two rules and a plain `if`, and say which you would ship.
 
+### SOLID
+
+In [the SOLID example](../../principles/solid/), `OrderPlacer` runs the steps and five collaborators own them. Add SMS confirmations for customers who gave a phone number instead of an email.
+
+- Predict which classes change and which letter tells you so: does `OrderPlacer` grow an `SmsSender`, does a `Confirmations` collaborator appear, or does the `Order` learn a channel? Write your answer before opening the file.
+- Rebuild `OrderPlacer.place` from memory, including what it does when the charge fails and why that is safe for `DropShipInventory`. Compare with the file.
+- Change the requirement: refunds. A paid order can be refunded within thirty days, which returns the money and releases the stock. Decide which class owns each step, and name the letter that would be broken if `OrderPlacer` did it all.
+
 For each exercise, use the concept README's **Run it** commands and run `make test` from the repo root.
 
 ## Using an AI assistant while learning
@@ -234,3 +242,4 @@ Keep this area as prose and exercises under `learning/`, without `__init__.py` f
 - [Contract-first APIs](../../apis/contract_first_openapi/): practising a concept that spans several files.
 - [Object-oriented programming](../../paradigms/oop/): deciding which rules belong with the data.
 - [Strategy](../../patterns/strategy/): one decision, several interchangeable answers.
+- [SOLID](../../principles/solid/): five questions about where a class boundary goes.

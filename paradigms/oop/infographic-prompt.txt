@@ -1,0 +1,41 @@
+Use case: infographic-diagram
+Asset type: a finished educational infographic for the fundamentals programming-learning repository, also readable as a standalone poster. It accompanies paradigms/oop, whose examples are an online shop's orders, so every example below is from that domain. No cars, animals, shapes or bank accounts.
+Primary request: lay out the core ideas of object-oriented programming as this repository teaches them: an object is data plus the rules that keep it valid, and work that needs other parts of the system goes to named collaborators. Make a polished, highly readable portrait infographic, approximately 2:3 aspect ratio, with crisp flat editorial illustrations and thoughtful typography. This must be the actual infographic, not a photograph or mockup of a poster.
+
+Audience: adult learners studying programming, including people who know Python basics and are deciding when a class earns its place.
+Composition: strong title and short subtitle at the top; eight numbered concept panels in a balanced two-column, four-row grid; a clear object-lifecycle strip below; an unobtrusive attribution at the bottom. Use generous spacing, large readable text, harmonious restrained colors and strong contrast. Each panel contains one simple explanatory illustration, a short heading, and the exact body text below. Short code fragments are allowed only where given, in a monospace face. Favor clarity over decoration. Every panel must fit fully on the canvas with comfortable margins.
+Illustration ideas: an order card with a small padlock for data and rules together; a door with a checklist for invariants checked at the door; one scale weighing a total for a single definition; three labelled boxes (inventory, payments, order) joined to a checkout hub for collaborators; a plug being swapped for substitution; a sealed envelope for frozen values; a plain index card beside a heavy toolbox for when a dict is enough; a dotted fence for encapsulation as a convention. Treat objects as cards or boxes, never as people.
+
+Text (verbatim, with clear hierarchy):
+Title: "Object-oriented programming"
+Subtitle: "Data, the rules that protect it, and the collaborators that do the rest"
+
+Panel 1 heading: "Keep data and rules together"
+Panel 1 body: "An Order holds its lines and status privately. Every change goes through a method that checks the rule first."
+
+Panel 2 heading: "Check invariants at the door"
+Panel 2 body: "mark_shipped() refuses an unpaid order. cancel() refuses a shipped one. A wrong state cannot be built."
+
+Panel 3 heading: "One definition, used by all"
+Panel 3 body: "total_cents is computed in one place. The warehouse, support and finance all read the same number."
+
+Panel 4 heading: "Collaborators for the rest"
+Panel 4 body: "Checkout reserves stock through Inventory and charges through Payments, then tells the order what happened."
+
+Panel 5 heading: "Pass collaborators in"
+Panel 5 body: "Payments is a protocol. A card provider in production, a three-line stub in a test. The order never notices."
+
+Panel 6 heading: "Freeze values"
+Panel 6 body: "OrderLine is immutable and rejects a zero quantity when it is built. A bad line never exists."
+
+Panel 7 heading: "Know when a dict is enough"
+Panel 7 body: "Plain data with no rules, such as an analytics row, gains nothing from a class. Model the rules, not the nouns."
+
+Panel 8 heading: "Encapsulation is a convention"
+Panel 8 body: "A leading underscore asks callers to stay out; Python does not enforce it. Return copies so the honest cannot slip."
+
+Loop label: "The life of an order"
+Loop steps, connected by arrows: "pending" → "paid" → "shipped", with a separate branch "cancelled" leaving from pending and paid only.
+Attribution: "From paradigms/oop in the fundamentals repository. Examples use the shop domain shared by every concept there."
+
+Constraints: Spell every word correctly and render all supplied text verbatim, including the code fragments mark_shipped(), cancel(), total_cents, Checkout, Inventory, Payments and OrderLine. Use the numbers 1 through 8 exactly once as panel numbers. Do not add other paragraphs, invented facts, additional code, claims about performance, or endorsements. No logos, portraits, watermarks or decorative fake text. Keep all typography legible at normal viewing size. Opaque background. Target an exported file under 2 MB at about 1600 pixels wide.

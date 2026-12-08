@@ -61,44 +61,51 @@ class RuleTests(unittest.TestCase):
         self.assertEqual(after.Best(()).discount_cents(LINES), 0)
 
 
-class CheckoutTests(unittest.TestCase):
-    """The checkout is tested with a rule written for the test, and never with the real ones."""
+class PricerTests(unittest.TestCase):
+    """The pricer is mostly tested with rules written for the test, not the shop's real ones."""
 
-    def test_the_checkout_asks_its_rule_and_subtracts(self) -> None:
+    def test_the_pricer_asks_its_rule_and_subtracts(self) -> None:
         class FlatOff:
             def discount_cents(self, lines: tuple[after.OrderLine, ...]) -> int:
                 return 100
 
-        self.assertEqual(after.Checkout(FlatOff()).total_cents(LINES), 7800)
+        self.assertEqual(after.Pricer(FlatOff()).total_cents(LINES), 7800)
 
     def test_a_discount_never_takes_the_total_below_zero(self) -> None:
-        self.assertEqual(after.Checkout(after.PercentOff(250)).total_cents(LINES), 0)
+        self.assertEqual(after.Pricer(after.PercentOff(250)).total_cents(LINES), 0)
+
+    def test_a_rule_that_answers_a_negative_number_cannot_raise_the_price(self) -> None:
+        class Broken:
+            def discount_cents(self, lines: tuple[after.OrderLine, ...]) -> int:
+                return -500
+
+        self.assertEqual(after.Pricer(Broken()).total_cents(LINES), 7900)
 
     def test_the_rule_can_change_at_runtime(self) -> None:
-        checkout = after.Checkout()
-        self.assertEqual(checkout.total_cents(LINES), 7900)
-        checkout.rule = after.PercentOff(50)
-        self.assertEqual(checkout.total_cents(LINES), 3950)
+        pricer = after.Pricer()
+        self.assertEqual(pricer.total_cents(LINES), 7900)
+        pricer.rule = after.PercentOff(50)
+        self.assertEqual(pricer.total_cents(LINES), 3950)
 
-    def test_a_new_rule_needs_no_change_to_the_checkout(self) -> None:
+    def test_a_new_rule_needs_no_change_to_the_pricer(self) -> None:
         class SecondCheapestLineFree:
             def discount_cents(self, lines: tuple[after.OrderLine, ...]) -> int:
                 prices = sorted(line.unit_price_cents for line in lines)
                 return prices[1] if len(prices) > 1 else 0
 
-        self.assertEqual(after.Checkout(SecondCheapestLineFree()).total_cents(LINES), 6100)
+        self.assertEqual(after.Pricer(SecondCheapestLineFree()).total_cents(LINES), 6100)
 
 
 class SelectionTests(unittest.TestCase):
     """The policy question lives in rule_for, so it is one test, not one per branch."""
 
     def test_promo_and_loyalty_stack(self) -> None:
-        total = after.Checkout(after.rule_for("WELCOME10", "gold")).total_cents(LINES)
+        total = after.Pricer(after.rule_for("WELCOME10", "gold")).total_cents(LINES)
         self.assertEqual(total, 7900 - 790 - 395)
 
     def test_unknown_code_and_tier_mean_no_discount(self) -> None:
-        self.assertEqual(after.Checkout(after.rule_for("NOPE", "bronze")).total_cents(LINES), 7900)
-        self.assertEqual(after.Checkout(after.rule_for(None, "standard")).total_cents(LINES), 7900)
+        self.assertEqual(after.Pricer(after.rule_for("NOPE", "bronze")).total_cents(LINES), 7900)
+        self.assertEqual(after.Pricer(after.rule_for(None, "standard")).total_cents(LINES), 7900)
 
 
 class SmokeTests(unittest.TestCase):

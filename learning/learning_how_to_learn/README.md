@@ -180,9 +180,9 @@ In [the OOP example](../../paradigms/oop/), `Order` enforces its own status rule
 
 ### Strategy
 
-In [the Strategy example](../../patterns/strategy/), every pricing rule answers `discount_cents(lines)` and `Checkout` is handed one. Add free shipping on orders of $50 or more.
+In [the Strategy example](../../patterns/strategy/), every pricing rule answers `discount_cents(lines)` and `Pricer` is handed one. Add free shipping on orders of $50 or more.
 
-- Predict whether free shipping fits the `discount_cents(lines)` signature or needs a shipping cost the lines do not carry. Decide where that cost would come from before you look at `Checkout`.
+- Predict whether free shipping fits the `discount_cents(lines)` signature or needs a shipping cost the lines do not carry. Decide where that cost would come from before you look at `Pricer`.
 - Rebuild `BulkOnSku` from memory, including what it does when the SKU is absent and why it reads the price from the line. Compare with the file.
 - Change the requirement: a rule applies on weekends only. Decide whether the date is an argument to the rule, a parameter of its construction, or a selection concern in `rule_for`. Then write down the version with two rules and a plain `if`, and say which you would ship.
 

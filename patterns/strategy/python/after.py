@@ -1,4 +1,4 @@
-"""After: each pricing rule is a small object behind one interface, and the checkout is handed one.
+"""After: each pricing rule is a small object behind one interface, and the pricer is handed one.
 
 Run it:  python3 -m patterns.strategy.python.after
 """
@@ -96,19 +96,20 @@ class Best:
         return max((rule.discount_cents(lines) for rule in self.rules), default=0)
 
 
-# --- the checkout: does not know which rule it holds, only how to ask it -----------------
+# --- the pricer: does not know which rule it holds, only how to ask it -----------------
 
 
 NO_DISCOUNT = NoDiscount()
 
 
-class Checkout:
+class Pricer:
     def __init__(self, rule: PricingRule = NO_DISCOUNT) -> None:
         self.rule = rule
 
     def total_cents(self, lines: tuple[OrderLine, ...]) -> int:
         subtotal = subtotal_cents(lines)
-        return subtotal - min(self.rule.discount_cents(lines), subtotal)  # never below zero
+        discount = min(max(self.rule.discount_cents(lines), 0), subtotal)  # 0 <= total <= subtotal
+        return subtotal - discount
 
 
 # --- selection: the one place that maps codes and tiers to rules ---------------------------
@@ -131,17 +132,17 @@ def main() -> None:
     cart = (OrderLine("mug", 2, 1250), OrderLine("beans", 3, 1800))
     print(f"cart subtotal={subtotal_cents(cart)}")
     for code, tier in [(None, "standard"), ("WELCOME10", "standard"), ("BEANS3", "gold")]:
-        total = Checkout(rule_for(code, tier)).total_cents(cart)
+        total = Pricer(rule_for(code, tier)).total_cents(cart)
         print(f"  code={code!s:10} tier={tier:8} total={total}")
 
     print("\nMarketing: can gold customers use WELCOME10 and keep their 5%?")
-    print(f"  WELCOME10 + gold = {Checkout(rule_for('WELCOME10', 'gold')).total_cents(cart)}")
+    print(f"  WELCOME10 + gold = {Pricer(rule_for('WELCOME10', 'gold')).total_cents(cart)}")
     print("  yes, because rule_for stacks them, and that policy lives in one line")
 
     print("\nThe price of beans drops to 1500. BEANS3 reads the price from the line.")
     cheaper = (OrderLine("mug", 2, 1250), OrderLine("beans", 3, 1500))
-    checkout = Checkout(PROMO_CODES["BEANS3"])
-    print(f"  subtotal={subtotal_cents(cheaper)} BEANS3 total={checkout.total_cents(cheaper)}")
+    pricer = Pricer(PROMO_CODES["BEANS3"])
+    print(f"  subtotal={subtotal_cents(cheaper)} BEANS3 total={pricer.total_cents(cheaper)}")
 
     print("\nMarketing: next week, buy two mugs and the cheaper one is half price.")
 
@@ -153,9 +154,11 @@ def main() -> None:
                 return 0
             return min(line.unit_price_cents for line in mugs) // 2
 
-    checkout.rule = Best((CheaperMugHalfPrice(), PercentOff(10)))
-    print(f"  a new class, no edit to Checkout: total={checkout.total_cents(cart)}")
-    print("  and Best() gives the customer whichever of the two is worth more")
+    pricer.rule = CheaperMugHalfPrice()
+    print(f"  a new class, no edit to Pricer: total={pricer.total_cents(cart)}")
+    half, ten = pricer.rule.discount_cents(cart), PercentOff(10).discount_cents(cart)
+    pricer.rule = Best((CheaperMugHalfPrice(), PercentOff(10)))
+    print(f"  Best() of {half} and {ten} off: total={pricer.total_cents(cart)}, the larger won")
 
 
 if __name__ == "__main__":

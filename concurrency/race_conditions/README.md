@@ -57,7 +57,7 @@ thread B:       subtract -> -1
 - **A lock only protects code that takes it.** `stock` is still a public dict. One method that touches it without the lock reopens the race for everyone. Either every method takes the lock or the dict is private.
 - **Locks do not compose.** Two locked inventories cannot be combined into one atomic transfer without a third lock, and the moment two threads take two locks in different orders, both wait forever. Pick an order and keep it.
 - **Waiting inside a lock is a deadlock waiting to happen.** The last test shows the shape: hold the lock, wait for someone who needs it. Barriers, joins, queue gets and condition waits all count.
-- **The GIL does not save you.** It makes each bytecode atomic. `stock -= 1` is several bytecodes, and the interpreter can switch threads between any two of them.
+- **The GIL does not save you.** In CPython it makes each bytecode atomic. `stock -= 1` is several bytecodes, and the interpreter can switch threads between any two of them.
 - **Concurrency bugs need hooks to test.** The `between` hook exists so a test can put a thread exactly where the race is. Without a seam like it, the only test is luck.
 
 ## Run it
@@ -72,5 +72,5 @@ python3 -m unittest concurrency.race_conditions.python.test_race_conditions -v
 
 - [Learning How to Learn: concurrency exercise](../../learning/learning_how_to_learn/README.md#race-conditions-and-locks) adds per-SKU locks and asks what happens when two orders take them in different orders.
 - [Object-oriented programming](../../paradigms/oop/) ends its tradeoffs with the sentence this concept starts from: a mutable object shared by two threads needs a lock.
-- [Event-driven architecture](../../architecture/event_driven/) moves to a broker eventually, and then every handler runs on its own thread or process. At-least-once delivery means this race, which is why handlers must be idempotent.
+- [Event-driven architecture](../../architecture/event_driven/) moves to a broker eventually, and then every handler runs on its own thread or process. Two handlers that each check the stock and then write it are this race again, one process wider, and the lock becomes a database transaction or a row lock.
 - [Contract-first APIs](../../apis/contract_first_openapi/) serves each request on its own thread and keeps its orders in an unguarded dict, which is fine for a demo and exactly this problem in production.

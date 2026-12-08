@@ -88,7 +88,7 @@ Out, for now: data structure and algorithm drills. There are better places for t
 
 ## Roadmap
 
-Every category has its first concept. Next up: Observer and Pipeline under `patterns/`, pub/sub and CQRS under `architecture/`, and the rest of SOLID's neighbours under `principles/`. One folder at a time.
+Every category has its first concept. Next up: Observer and Pipeline under `patterns/`, pub/sub and CQRS under `architecture/`, and Single responsibility and Dependency inversion as their own write-ups under `principles/`. One folder at a time.
 
 The `apis/` section continues from the contract-first centerpiece with error handling and problem details, versioning and compatible evolution, pagination and filtering, idempotency keys and retries, consumer-driven contract tests, and authentication basics.
 

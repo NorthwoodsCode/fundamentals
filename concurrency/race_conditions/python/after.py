@@ -13,7 +13,10 @@ def nothing() -> None:
 
 
 class Inventory:
-    """Check and act as one step. The lock is the only new line; everything else is unchanged."""
+    """Check and act as one step.
+
+    `reserve` is before.py's with one new line, the lock. `reserve_many` and `release` are new.
+    """
 
     def __init__(self, stock: dict[str, int], between: Callable[[], object] = nothing) -> None:
         self.stock = dict(stock)

@@ -45,7 +45,8 @@ def main() -> None:
     print("200 customers, one mug, no pause between the check and the act.")
     inventory = Inventory({"mug": 1})
     results = rush(inventory, "mug", 1, customers=200)
-    print(f"  {sum(results)} got it, stock={inventory.stock['mug']}  (most runs look fine)")
+    print(f"  {sum(results)} got it, stock={inventory.stock['mug']}")
+    print("  (usually 1 and 0: the window is too small to hit by luck, which is the trap)")
 
     print("\nThe same code, with the OS switching threads between the check and the act.")
     print(

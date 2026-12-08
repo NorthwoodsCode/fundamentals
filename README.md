@@ -3,6 +3,8 @@
 [![ci](https://github.com/NorthwoodsCode/fundamentals/actions/workflows/ci.yml/badge.svg)](https://github.com/NorthwoodsCode/fundamentals/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
+By [Brandon S. Clark](https://northwoodscode.github.io/resume/), Senior Software Engineer (AWS backend / cloud platform).
+
 **Runnable, tested examples of the programming principles, paradigms, patterns and architecture styles that keep coming up.**
 
 Every concept is one folder with the same shape: a README that explains the problem, a `before.py` that shows the naive version, an `after.py` that applies the idea, and tests that prove both. All examples use the same small domain, an online shop, so you can see how the ideas compose instead of meeting a new zoo of animals in every folder.

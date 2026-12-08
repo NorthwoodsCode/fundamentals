@@ -32,6 +32,7 @@ The worked example, with a runnable simulation and tests, is in [workflows/four_
 | paradigms | [Object-oriented programming](paradigms/oop/) | Put the rules about an order next to the data they protect, so nobody can make an order invalid, and hand the work that needs other parts of the shop to named collaborators. | done |
 | patterns | [Strategy](patterns/strategy/) | Put each pricing rule behind the same one-method interface and hand the pricer whichever one applies. Adding a rule is a new class, not another branch in a function everyone depends on. | done |
 | architecture | [Event-driven architecture](architecture/event_driven/) | Components publish facts about what happened; whoever cares subscribes. The code that did the work never has to know who is listening. | done |
+| concurrency | [Race conditions and locks](concurrency/race_conditions/) | Two threads that both check the stock and then both take it will sell the last mug twice. A lock makes the check and the change one step, at the price of every thread waiting its turn for it. | done |
 <!-- catalog:end -->
 
 ## Run it
@@ -87,7 +88,7 @@ Out, for now: data structure and algorithm drills. There are better places for t
 
 ## Roadmap
 
-Next up: OOP fundamentals under `paradigms/`, and Strategy under `patterns/`. Then the rest, one folder at a time.
+Every category has its first concept. Next up: Observer and Pipeline under `patterns/`, pub/sub and CQRS under `architecture/`, and Single responsibility and Dependency inversion as their own write-ups under `principles/`. One folder at a time.
 
 The `apis/` section continues from the contract-first centerpiece with error handling and problem details, versioning and compatible evolution, pagination and filtering, idempotency keys and retries, consumer-driven contract tests, and authentication basics.
 

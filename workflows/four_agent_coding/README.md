@@ -1,7 +1,7 @@
 <!-- status: done -->
 # 4-agent AI coding workflow
 
-> 4-agent AI coding workflow, sometimes called a multi-agent coding team, agentic development workflow, or AI coding squad. Four narrow roles, explicit handoffs, and a human who approves against evidence instead of a verdict.
+> Four narrow roles, explicit handoffs, and a human who approves against evidence instead of a verdict.
 
 ## The problem
 

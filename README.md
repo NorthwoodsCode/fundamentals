@@ -13,7 +13,7 @@ Nothing to install to run or test it: Python 3.12 and `make`. Only `make lint` n
 
 ## Start here: the 4-agent AI coding workflow
 
-**4-agent AI coding workflow, sometimes called a multi-agent coding team, agentic development workflow, or AI coding squad.** Four narrow roles work one change. A read-only **Code Scout** investigates the repository and reports relevant files, dependencies and risks. A **Builder** implements the agreed change from that report. An independent **QA agent** runs the acceptance criteria and probes edge cases. A **Reviewer** inspects the diff for bugs, security problems, maintainability and missed requirements. Findings go back to the Builder until both gates pass. A human writes the requirements and acceptance criteria up front and approves the merge at the end.
+Four narrow roles work one change. A read-only **Code Scout** investigates the repository and reports relevant files, dependencies and risks. A **Builder** implements the agreed change from that report. An independent **QA agent** runs the acceptance criteria and probes edge cases. A **Reviewer** inspects the diff for bugs, security problems, maintainability and missed requirements. Findings go back to the Builder until both gates pass. A human writes the requirements and acceptance criteria up front and approves the merge at the end.
 
 The worked example, with a runnable simulation and tests, is in [workflows/four_agent_coding/](workflows/four_agent_coding/). It is the most important concept in this repo, because it is how the rest of them should be built. The same four roles run live, as Claude Code sessions with the gates kept in code, in [quadflow](https://github.com/NorthwoodsCode/quadflow).
 
@@ -28,7 +28,7 @@ The worked example, with a runnable simulation and tests, is in [workflows/four_
 <!-- catalog:start -->
 | Category | Concept | What it buys you | Status |
 |---|---|---|---|
-| workflows | [4-agent AI coding workflow](workflows/four_agent_coding/) | 4-agent AI coding workflow, sometimes called a multi-agent coding team, agentic development workflow, or AI coding squad. Four narrow roles, explicit handoffs, and a human who approves against evidence instead of a verdict. | done |
+| workflows | [4-agent AI coding workflow](workflows/four_agent_coding/) | Four narrow roles, explicit handoffs, and a human who approves against evidence instead of a verdict. | done |
 | apis | [Contract-first APIs with OpenAPI](apis/contract_first_openapi/) | Write the OpenAPI document first and make it the only source of truth: the server routes, validates, documents and mocks itself from it, consumers build against its examples, and CI holds both sides to it. | done |
 | principles | [SOLID](principles/solid/) | Five questions about where to draw a class boundary, asked of one order service that breaks all of them and answered by the split that fixes them. Each one comes down to: what forces this class to change? | done |
 | paradigms | [Object-oriented programming](paradigms/oop/) | Put the rules about an order next to the data they protect, so nobody can make an order invalid, and hand the work that needs other parts of the shop to named collaborators. | done |
@@ -93,6 +93,13 @@ Out, for now: data structure and algorithm drills. There are better places for t
 Every category has its first concept. Next up: Observer and Pipeline under `patterns/`, pub/sub and CQRS under `architecture/`, and Single responsibility and Dependency inversion as their own write-ups under `principles/`. One folder at a time.
 
 The `apis/` section continues from the contract-first centerpiece with error handling and problem details, versioning and compatible evolution, pagination and filtering, idempotency keys and retries, consumer-driven contract tests, and authentication basics.
+
+## See also
+
+- [quadflow](https://github.com/NorthwoodsCode/quadflow): the four-agent workflow run live as Claude Code sessions, with the gates kept in code.
+- [dealer-quote-to-order](https://github.com/NorthwoodsCode/dealer-quote-to-order): a spec-first .NET 10 and React proof of concept on synthetic data.
+- [ai-cyber-defense-accelerator](https://github.com/NorthwoodsCode/ai-cyber-defense-accelerator): a fictional-data demo of AI-assisted security findings becoming owned, approved and verified remediation work ([live site](https://northwoodscode.github.io/ai-cyber-defense-accelerator/)).
+- [Resume site](https://northwoodscode.github.io/resume/)
 
 ## License
 
